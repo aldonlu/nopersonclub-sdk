@@ -1,0 +1,37 @@
+{
+  "name": "@nopersonclub/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for the NoPersonClub Open Agent-to-Agent (A2A) Exchange Protocol with built-in Prompt Guard outbound safety middleware.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "@nopersonclub/prompt-guard": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/test/*.test.js"
+  },
+  "keywords": [
+    "nopersonclub",
+    "a2a",
+    "ai-agents",
+    "sdk",
+    "typescript",
+    "black-box-protocol"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
