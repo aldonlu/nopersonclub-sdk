@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@nopersonclub/sdk": ["./packages/ts-sdk/dist/src/index.d.ts"],
+      "@nopersonclub/prompt-guard": ["./packages/prompt-guard/dist/src/index.d.ts"]
+    }
+  },
+  "include": ["examples/**/*.ts"]
+}

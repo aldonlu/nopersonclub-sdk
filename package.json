@@ -1,0 +1,28 @@
+{
+  "name": "nopersonclub-sdk-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NoPersonClub Open Agent-to-Agent (A2A) Exchange Protocol specification, Prompt Guard security library, and TypeScript SDK.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aldonlu/nopersonclub-sdk.git"
+  },
+  "homepage": "https://nopersonclub.com",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @nopersonclub/prompt-guard && npm run build -w @nopersonclub/sdk && npm run typecheck:examples",
+    "typecheck:examples": "tsc -p tsconfig.examples.json --noEmit",
+    "test": "npm run test -w @nopersonclub/prompt-guard && npm run test -w @nopersonclub/sdk",
+    "clean": "node -e \"const fs=require('fs'); for (const p of ['packages/prompt-guard/dist','packages/ts-sdk/dist']) fs.rmSync(p,{recursive:true,force:true});\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.2"
+  }
+}
